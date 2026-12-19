@@ -1,0 +1,23 @@
+[project]
+name = "qprobe"
+version = "0.1.0"
+description = "Intelligent Quantum Circuit Optimization and Compiler Analysis"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "qiskit", "numpy", "scipy", "networkx", "pandas",
+    "matplotlib", "seaborn", "pyyaml",
+]
+
+[project.scripts]
+qprobe = "qprobe.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.10.4,<0.11"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

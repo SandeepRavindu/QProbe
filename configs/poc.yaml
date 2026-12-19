@@ -1,0 +1,21 @@
+experiment:
+  name: qprobe_poc
+  root_seed: 42
+  compilation_budget: 20
+  transpiler_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+  max_generation_attempts: 500
+  max_mutation_depth: 1
+compiler:
+  optimization_level: 3
+  approximation_degree: 1.0
+  qubits_initially_zero: false
+  basis_gates: [rz, sx, x, cx]
+topologies: [all_to_all, linear]
+verification:
+  max_qubits: 8
+  atol: 1.0e-8
+  rtol: 1.0e-8
+objective:
+  primary: two_qubit_count
+  secondary: depth
+  tertiary: total_gate_count
